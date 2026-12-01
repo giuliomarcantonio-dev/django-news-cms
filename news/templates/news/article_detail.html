@@ -1,0 +1,48 @@
+
+
+{% extends "news/base.html" %}
+
+{% block title %}{{ article.title }} - NewsHub CMS{% endblock %}
+
+{% block content %}
+
+<article class="article-detail bg-white shadow-sm rounded p-4 p-md-5">
+
+    <span class="badge bg-primary mb-3">
+        {{ article.category.name }}
+    </span>
+
+    <h1 class="display-5 fw-bold">
+        {{ article.title }}
+    </h1>
+
+    <p class="text-muted">
+        By {{ article.author.username }}
+        |
+        {{ article.published_at|date:"d M Y" }}
+    </p>
+
+    {% if article.image %}
+
+        <img src="{{ article.image.url }}"
+             class="detail-image mb-4"
+             alt="{{ article.title }}">
+
+    {% endif %}
+
+    <hr>
+
+    <div class="article-content">
+        {{ article.content|linebreaks }}
+    </div>
+
+    <hr>
+
+    <a href="{% url 'news:home' %}"
+       class="btn btn-dark">
+        &larr; Back to homepage
+    </a>
+
+</article>
+
+{% endblock %}
